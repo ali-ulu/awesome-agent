@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/judge-decision.schema.json",
+  "title": "JudgeDecision",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "type",
+    "task_id",
+    "decision",
+    "reason_codes",
+    "from_state",
+    "to_state",
+    "verified_by",
+    "verification_hash",
+    "requires_human_approval",
+    "audit"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "type": {
+      "const": "JudgeDecision"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "decision": {
+      "enum": [
+        "ALLOW",
+        "DENY",
+        "ESCALATE",
+        "REQUEST_CHANGES",
+        "ROLLBACK"
+      ]
+    },
+    "reason_codes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "from_state": {
+      "type": "string"
+    },
+    "to_state": {
+      "type": "string"
+    },
+    "verified_by": {
+      "type": "string"
+    },
+    "verification_hash": {
+      "type": "string"
+    },
+    "requires_human_approval": {
+      "type": "boolean"
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "receipt_id",
+        "timestamp"
+      ],
+      "properties": {
+        "receipt_id": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,67 @@
+version: 0.1
+
+project:
+  name: example-project
+  risk_level: medium
+
+agents:
+  planner:
+    role: PLANNER
+    can_write_code: false
+    can_edit_docs: true
+    can_create_tasks: true
+
+  architect:
+    role: ARCHITECT
+    can_write_code: false
+    can_edit_docs: true
+    can_create_design: true
+
+  implementer:
+    role: IMPLEMENTATION
+    allowed_paths:
+      - "src/**"
+      - "tests/**"
+    forbidden_paths:
+      - ".env"
+      - "secrets/**"
+      - "deploy/**"
+    can_run_tests: true
+    can_merge: false
+    can_deploy: false
+
+  tester:
+    role: TEST
+    allowed_paths:
+      - "tests/**"
+    can_delete_tests: false
+    can_run_tests: true
+
+  reviewer:
+    role: REVIEW
+    can_merge: false
+    required_for:
+      - medium
+      - high
+      - critical
+
+  security:
+    role: SECURITY
+    required_for:
+      - high
+      - critical
+    can_block: true
+
+  release:
+    role: RELEASE
+    can_tag: false
+    can_deploy: false
+    requires_human_approval: true
+
+policies:
+  auto_merge: false
+  secret_access: false
+  production_deploy_requires_human: true
+  database_migration_requires_human: true
+  unexpected_file_change: stop
+  unknown_tool: block

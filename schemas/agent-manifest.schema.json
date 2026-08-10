@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/agent-manifest.schema.json",
+  "title": "AgentManifest",
+  "type": "object",
+  "required": [
+    "version",
+    "project",
+    "agents",
+    "policies"
+  ],
+  "properties": {
+    "version": {
+      "type": [
+        "string",
+        "number"
+      ]
+    },
+    "project": {
+      "type": "object"
+    },
+    "agents": {
+      "type": "object"
+    },
+    "policies": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": true
+}

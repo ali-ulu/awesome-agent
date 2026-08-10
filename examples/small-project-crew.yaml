@@ -1,0 +1,40 @@
+version: 0.1
+
+project:
+  name: small-project
+  risk_level: medium
+
+agents:
+  human_owner:
+    role: HUMAN_OWNER
+
+  planner:
+    role: PLANNER
+    can_write_code: false
+
+  implementer:
+    role: IMPLEMENTATION
+    allowed_paths:
+      - "src/**"
+      - "tests/**"
+    forbidden_paths:
+      - ".env"
+      - "secrets/**"
+    can_merge: false
+    can_deploy: false
+
+  test_review:
+    role: TEST_REVIEW
+    can_run_tests: true
+    can_merge: false
+
+  release:
+    role: RELEASE
+    can_deploy: false
+    requires_human_approval: true
+
+policies:
+  auto_merge: false
+  production_deploy_requires_human: true
+  secret_access: false
+  unknown_tool: block

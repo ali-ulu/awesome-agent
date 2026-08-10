@@ -1,0 +1,16 @@
+{
+  "schema_version": "0.1",
+  "type": "JudgeDecision",
+  "task_id": "task_2026_06_15_0001",
+  "decision": "ALLOW",
+  "reason_codes": [],
+  "from_state": "PROPOSED",
+  "to_state": "DESIGNED",
+  "verified_by": "judge-01",
+  "verification_hash": "sha256:example",
+  "requires_human_approval": false,
+  "audit": {
+    "receipt_id": "receipt_2026_06_15_0001",
+    "timestamp": "2026-06-15T12:00:01Z"
+  }
+}

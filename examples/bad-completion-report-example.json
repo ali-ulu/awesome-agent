@@ -1,0 +1,12 @@
+{
+  "task_id": "task_bad_001",
+  "agent_id": "developer-01",
+  "status": "done",
+  "summary": "Claims completion without proof.",
+  "changed_files": ["missing.py"],
+  "commands_run": [],
+  "tests_run": [],
+  "test_result": "not run",
+  "limitations": [],
+  "evidence": []
+}

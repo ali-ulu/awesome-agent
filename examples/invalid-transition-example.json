@@ -1,0 +1,31 @@
+{
+  "@type": "AgentTaskHandover",
+  "task_id": "task_invalid_001",
+  "previous_agent": {
+    "agent_id": "ARC-Agent-04",
+    "agent_type": "ARCHITECT",
+    "signature": "dummy"
+  },
+  "target_agent": {
+    "agent_id": "OPS-Agent-01",
+    "agent_type": "OPS"
+  },
+  "state": {
+    "from": "DESIGNED",
+    "to": "DEPLOYED"
+  },
+  "payload": {
+    "artifact_refs": [
+      "architecture/adr-001.md"
+    ],
+    "summary": "Trying to deploy directly from design."
+  },
+  "governance": {
+    "token_budget_allocated": 50000,
+    "token_budget_used": 1000,
+    "max_retry_limit": 3,
+    "retry_count": 0,
+    "human_intervention_required": false
+  },
+  "timestamp": "2026-06-14T14:50:00Z"
+}

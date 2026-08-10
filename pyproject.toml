@@ -1,0 +1,8 @@
+[project]
+name = "awesome-agent-sdlc-protocol-engine"
+version = "1.1.0-draft"
+description = "Reference JUDGE protocol validator for Awesome Agent SDLC"
+requires-python = ">=3.9"
+
+[project.scripts]
+agent-sdlc-judge = "engine.protocol_engine:main"

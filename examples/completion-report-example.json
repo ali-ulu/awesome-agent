@@ -1,0 +1,22 @@
+{
+  "task_id": "task_example_001",
+  "agent_id": "developer-01",
+  "status": "done",
+  "summary": "Added a valid handoff example and verified the protocol engine path.",
+  "changed_files": [
+    "examples/a2a-handoff-example.json"
+  ],
+  "commands_run": [
+    "python scripts/validate_handoff.py examples/a2a-handoff-example.json"
+  ],
+  "tests_run": [
+    "python scripts/validate_handoff.py examples/a2a-handoff-example.json"
+  ],
+  "test_result": "passed",
+  "limitations": [],
+  "evidence": [
+    {"type": "file", "value": "examples/a2a-handoff-example.json"},
+    {"type": "command", "value": "python scripts/validate_handoff.py examples/a2a-handoff-example.json"}
+  ],
+  "timestamp": "2026-06-15T00:00:00Z"
+}

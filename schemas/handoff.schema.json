@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/handoff.schema.json",
+  "title": "AgentTaskHandover",
+  "type": "object",
+  "required": [
+    "@context",
+    "@type",
+    "task_id",
+    "previous_agent",
+    "target_agent",
+    "state",
+    "payload",
+    "governance",
+    "evidence",
+    "timestamp"
+  ],
+  "properties": {
+    "@context": {
+      "type": "string"
+    },
+    "@type": {
+      "const": "AgentTaskHandover"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "previous_agent": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "agent_type",
+        "signature"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "agent_type": {
+          "type": "string"
+        },
+        "signature": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "target_agent": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "agent_type"
+      ],
+      "properties": {
+        "agent_id": {
+          "type": "string"
+        },
+        "agent_type": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "enum": [
+            "DRAFT",
+            "PROPOSED",
+            "DESIGNED",
+            "EXECUTED",
+            "VERIFIED",
+            "STAGED",
+            "DEPLOYED"
+          ]
+        },
+        "to": {
+          "enum": [
+            "DRAFT",
+            "PROPOSED",
+            "DESIGNED",
+            "EXECUTED",
+            "VERIFIED",
+            "STAGED",
+            "DEPLOYED"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "payload": {
+      "type": "object"
+    },
+    "governance": {
+      "type": "object",
+      "required": [
+        "risk_level"
+      ],
+      "properties": {
+        "risk_level": {
+          "enum": [
+            "low",
+            "medium",
+            "high",
+            "critical"
+          ]
+        },
+        "human_intervention_required": {
+          "type": "boolean"
+        },
+        "max_retry_limit": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "retry_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "token_budget_allocated": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "token_budget_used": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "evidence": {
+      "type": "object"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "content_hash": {
+      "type": "string"
+    },
+    "idempotency_key": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

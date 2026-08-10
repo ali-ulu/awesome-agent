@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/state-machine.schema.json",
+  "title": "Agent Task State Machine",
+  "type": "object",
+  "required": [
+    "states",
+    "transitions"
+  ],
+  "properties": {
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "from",
+          "role",
+          "to"
+        ],
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

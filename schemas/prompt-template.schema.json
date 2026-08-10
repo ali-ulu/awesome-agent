@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/prompt-template.schema.json",
+  "title": "Prompt Template Metadata",
+  "type": "object",
+  "required": ["template_id", "name", "version", "purpose", "risk_level", "variables"],
+  "properties": {
+    "template_id": { "type": "string" },
+    "name": { "type": "string" },
+    "version": { "type": "string" },
+    "purpose": { "type": "string" },
+    "risk_level": { "enum": ["low", "medium", "high", "critical"] },
+    "owner": { "type": "string" },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "description", "required"],
+        "properties": {
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "required": { "type": "boolean" }
+        }
+      }
+    },
+    "required_gates": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}
