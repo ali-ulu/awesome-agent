@@ -1,0 +1,23 @@
+---
+description: Awesome Agent SDLC repository rules
+alwaysApply: true
+---
+
+# Cursor Rules
+
+Follow `AGENTS.md` as the canonical repository instruction file.
+
+- Keep standards vendor-neutral.
+- Do not deliver skeleton code.
+- Do not leave TODO/FIXME/pass/.../NotImplementedError unless explicitly requested.
+- Run repository validation before reporting completion.
+- Completion requires evidence.
+
+Required commands for code/protocol changes:
+
+```bash
+python scripts/validate_repo.py
+python scripts/validate_handoff.py examples/a2a-handoff-example.json
+python scripts/validate_completion.py examples/completion-report-example.json
+python -m unittest discover -s tests
+```

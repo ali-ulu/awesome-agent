@@ -1,0 +1,31 @@
+name: Validate Agent SDLC Contracts
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate repository contract
+        run: python scripts/validate_repo.py
+      - name: Validate valid handoff example
+        run: |
+          python scripts/validate_handoff.py examples/a2a-handoff-example.json
+          python scripts/validate_completion.py examples/completion-report-example.json
+      - name: Ensure invalid transition is denied
+        run: |
+          if python scripts/validate_handoff.py examples/invalid-transition-example.json; then
+            echo "Invalid transition unexpectedly allowed"
+            exit 1
+          else
+            echo "Invalid transition denied as expected"
+          fi
+      - name: Run tests
+        run: python -m unittest discover -s tests
