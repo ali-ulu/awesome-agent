@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/guard-result.schema.json",
+  "title": "Guard result",
+  "type": "object",
+  "required": ["guard", "decision", "reason"],
+  "additionalProperties": false,
+  "properties": {
+    "guard": {"type": "string"},
+    "decision": {"type": "string", "enum": ["ALLOW", "DENY", "ESCALATE"]},
+    "reason": {"type": "string"},
+    "details": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string"}}
+  }
+}

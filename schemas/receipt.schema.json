@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://awesome-agent-sdlc.org/schemas/receipt.schema.json",
+  "title": "AgentActionReceipt",
+  "type": "object",
+  "required": [
+    "receipt_id",
+    "task_id",
+    "agent_id",
+    "action",
+    "timestamp"
+  ],
+  "properties": {
+    "receipt_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string"
+    },
+    "input_hash": {
+      "type": "string"
+    },
+    "output_hash": {
+      "type": "string"
+    },
+    "files_changed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tools_used": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tests_run": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "approval_status": {
+      "type": "string"
+    },
+    "risk_level": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string"
+    },
+    "rollback_path": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

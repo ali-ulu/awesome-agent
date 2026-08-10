@@ -1,0 +1,11 @@
+---
+description: Agent SDLC project rules
+alwaysApply: true
+---
+
+Follow `AGENTS.md` as the canonical project instruction file.
+
+- No skeleton delivery.
+- No fake completion.
+- Run validation before final status.
+- Completion requires evidence.

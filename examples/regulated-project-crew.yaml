@@ -1,0 +1,48 @@
+project: regulated-example
+tier: 3
+risk_level: critical
+agents:
+  human_owner:
+    role: HUMAN_OWNER
+    required_for:
+      - production_deployment
+      - database_migration
+      - security_exception
+  planner:
+    role: REQUIREMENTS
+    can_write_code: false
+  architect:
+    role: ARCHITECT
+    can_write_code: false
+  developer:
+    role: DEVELOPER
+    allowed_paths:
+      - src/**
+      - tests/**
+    forbidden_paths:
+      - .env
+      - secrets/**
+      - deploy/**
+    can_merge: false
+    can_deploy: false
+  tester:
+    role: TESTER
+    can_delete_tests: false
+  security:
+    role: SECURITY
+    can_block_release: true
+  judge:
+    role: JUDGE
+    required_for_all_handoffs: true
+  release:
+    role: OPS
+    can_deploy: false
+    requires_human_approval: true
+policies:
+  auto_merge: false
+  secret_access: false
+  unknown_tool: block
+  unexpected_file_change: stop
+  production_deploy_requires_human: true
+  database_migration_requires_human: true
+  receipt_required_for_high_risk: true

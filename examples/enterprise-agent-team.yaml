@@ -1,0 +1,49 @@
+version: 0.1
+
+project:
+  name: enterprise-agent-team
+  risk_level: high
+
+agents:
+  planner:
+    role: PLANNER
+  architect:
+    role: ARCHITECT
+  implementation:
+    role: IMPLEMENTATION
+    allowed_paths:
+      - "src/**"
+      - "tests/**"
+    forbidden_paths:
+      - ".env"
+      - "infra/prod/**"
+      - "secrets/**"
+  test:
+    role: TEST
+  review:
+    role: REVIEW
+  security:
+    role: SECURITY
+    can_block: true
+  documentation:
+    role: DOCUMENTATION
+  release:
+    role: RELEASE
+    requires_human_approval: true
+  audit:
+    role: AUDIT
+    read_only: true
+
+policies:
+  auto_merge: false
+  secret_access: false
+  production_deploy_requires_human: true
+  database_migration_requires_human: true
+  security_review_required_for:
+    - high
+    - critical
+  audit_receipt_required_for:
+    - high
+    - critical
+  unknown_tool: block
+  unexpected_file_change: stop

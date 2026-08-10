@@ -1,0 +1,39 @@
+{
+  "@context": "https://awesome-agent-sdlc.org/schemas/v1/context.jsonld",
+  "@type": "AgentTaskHandover",
+  "task_id": "task_2026_06_15_0001",
+  "previous_agent": {
+    "agent_id": "ARC-Agent-04",
+    "agent_type": "ARCHITECT",
+    "signature": "dummy"
+  },
+  "target_agent": {
+    "agent_id": "DEV-Agent-12",
+    "agent_type": "DEVELOPER"
+  },
+  "state": {
+    "from": "DESIGNED",
+    "to": "EXECUTED"
+  },
+  "payload": {
+    "artifact_refs": [
+      "docs/adr/ADR-001-auth.md",
+      "docs/api/auth.openapi.yaml"
+    ],
+    "summary": "Architecture approved and ready for implementation."
+  },
+  "governance": {
+    "risk_level": "medium",
+    "human_intervention_required": false,
+    "max_retry_limit": 3,
+    "retry_count": 0,
+    "token_budget_allocated": 50000,
+    "token_budget_used": 12000
+  },
+  "evidence": {
+    "tests_run": [],
+    "changed_files": [],
+    "known_issues": []
+  },
+  "timestamp": "2026-06-15T12:00:00Z"
+}
