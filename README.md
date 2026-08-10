@@ -19,6 +19,10 @@ Bu paket, **Awesome Agent** projesinin **SDLC v1.0** dökümantasyon, public pos
 | `CODE_OF_CONDUCT.md` | Davranış kuralları |
 | `LICENSE` | Lisans metni |
 | `Makefile` | Doğrulama ve test komutları |
+| `.claude/CLAUDE_CODE.md` | Claude Code için detaylı talimatlar |
+| `.claude/context.md` | Claude Code bağlam dosyası |
+| `.codex/CODEX.md` | GitHub Copilot/Codex için detaylı talimatlar |
+| `.codex/context.md` | Codex bağlam dosyası |
 | `.cursor/rules/awesome-agent-sdlc.mdc` | Cursor için kurallar (MDC) |
 | `.gemini/settings.json` | Gemini CLI ayarları |
 | `GEMINI.md` / `CLAUDE.md` | Gemini ve Claude için bağlam/çalışma talimatları |
