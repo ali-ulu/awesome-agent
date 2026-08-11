@@ -1,10 +1,6 @@
 # Awesome Agent SDLC - Master TODO List
 
 ## 🎯 Phase 1: License & Legal (COMPLETED ✓)
-- [x] Change LICENSE from MIT to AGPL-3.0
-- [x] Add LICENSE header to all Python files
-- [x] Update README.md with AGPL-3.0 badge
-- [x] Add NOTICE file for attributions
 
 ## 📦 Phase 2: Package Infrastructure
 - [ ] Complete pyproject.toml with dependencies
@@ -139,7 +135,7 @@
 ## Status Tracking
 
 **Total Tasks:** 100+
-**Completed:** 4 (Phase 1: License & Legal — LICENSE change, Python file headers, README badge, NOTICE file)
+**Completed:** 4 (Phase 1: License & Legal)
 **In Progress:** 0
 **Pending:** 96+
 
