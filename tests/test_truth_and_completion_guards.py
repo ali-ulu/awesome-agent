@@ -12,11 +12,14 @@
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import tempfile
 import unittest
-from pathlib import Path
+from unittest import mock
 
 from engine.guards import CodeQualityGuard, CompletionGate, EvidenceGuard, InputSanitizer, RealityCheckGuard
+from engine.guards.code_quality_guard import GuardResult
+from engine.guards.evidence_guard import EvidenceResult
+from engine.guards.reality_check_guard import RealityCheckResult
+from tests.fixtures import make_completion_report, temp_project
 
 
 class TruthAndCompletionGuardTests(unittest.TestCase):
@@ -32,39 +35,18 @@ class TruthAndCompletionGuardTests(unittest.TestCase):
         self.assertTrue(result.threats)
 
     def test_reality_check_detects_missing_file(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            result = RealityCheckGuard(tmp).verify_file_state("missing.txt", "exists")
+        with temp_project() as root:
+            result = RealityCheckGuard(root).verify_file_state("missing.txt", "exists")
             self.assertFalse(result.verified)
 
     def test_evidence_guard_requires_tests(self):
-        report = {
-            "task_id": "t1",
-            "agent_id": "a1",
-            "summary": "done",
-            "changed_files": [],
-            "tests_run": [],
-            "test_result": "not run",
-            "limitations": [],
-            "evidence": []
-        }
+        report = make_completion_report(agent_id="a1", tests_run=[], test_result="not run", evidence=[])
         result = EvidenceGuard().validate_completion_report(report)
         self.assertFalse(result.valid)
 
     def test_completion_gate_allows_evidenced_report(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "src").mkdir()
-            (root / "src" / "ok.py").write_text("def ok():\n    return True\n", encoding="utf-8")
-            report = {
-                "task_id": "t1",
-                "agent_id": "developer-01",
-                "summary": "implemented ok",
-                "changed_files": ["src/ok.py"],
-                "tests_run": ["python -m unittest"],
-                "test_result": "passed",
-                "limitations": [],
-                "evidence": [{"type": "file", "value": "src/ok.py"}]
-            }
+        with temp_project({"src/ok.py": "def ok():\n    return True\n"}) as root:
+            report = make_completion_report(changed_files=["src/ok.py"])
             result = CompletionGate(root).evaluate(report)
             self.assertTrue(result.allow, result.to_dict())
 
@@ -129,6 +111,124 @@ class CodeQualityGuardTests(unittest.TestCase):
         result = CodeQualityGuard().validate_text_files(files)
         self.assertTrue(result.valid)
         self.assertEqual(result.details, [])
+
+
+class CompletionGateMockedTests(unittest.TestCase):
+    """Isolate CompletionGate's own branching logic from its collaborator
+    guards using mocks, so each DENY path is exercised directly rather than
+    only reachable through a specific combination of real file state."""
+
+    def test_denies_when_evidence_invalid(self):
+        with temp_project() as root:
+            gate = CompletionGate(root)
+            gate.evidence = mock.MagicMock()
+            gate.evidence.validate_completion_report.return_value = EvidenceResult(
+                False, "completion claim lacks required evidence", ["evidence[]"], []
+            )
+            gate.reality = mock.MagicMock()
+            gate.quality = mock.MagicMock()
+
+            result = gate.evaluate(make_completion_report())
+
+            self.assertFalse(result.allow)
+            self.assertEqual(result.reason, "DENY: missing evidence for completion")
+            gate.reality.verify_changed_files.assert_not_called()
+            gate.quality.validate_python.assert_not_called()
+
+    def test_denies_when_changed_files_not_verified(self):
+        with temp_project() as root:
+            gate = CompletionGate(root)
+            gate.evidence = mock.MagicMock()
+            gate.evidence.validate_completion_report.return_value = EvidenceResult(True, "ok", [], [])
+            gate.reality = mock.MagicMock()
+            gate.reality.verify_changed_files.return_value = RealityCheckResult(
+                False, "expected changed files are missing", ["src/ok.py"]
+            )
+            gate.quality = mock.MagicMock()
+
+            report = make_completion_report(changed_files=["src/ok.py"])
+            result = gate.evaluate(report)
+
+            self.assertFalse(result.allow)
+            self.assertEqual(result.reason, "DENY: claimed changed files are not observable")
+            gate.quality.validate_python.assert_not_called()
+
+    def test_denies_on_code_quality_issues(self):
+        with temp_project({"src/bad.py": "def f():\n    pass\n"}) as root:
+            gate = CompletionGate(root)
+            gate.evidence = mock.MagicMock()
+            gate.evidence.validate_completion_report.return_value = EvidenceResult(True, "ok", [], [])
+            gate.reality = mock.MagicMock()
+            gate.reality.verify_changed_files.return_value = RealityCheckResult(True, "ok", ["src/bad.py"])
+            gate.quality = mock.MagicMock()
+            gate.quality.validate_python.return_value = GuardResult(
+                False, "skeleton or incomplete code detected", ["AST contains pass statement"]
+            )
+
+            report = make_completion_report(changed_files=["src/bad.py"])
+            result = gate.evaluate(report)
+
+            self.assertFalse(result.allow)
+            self.assertEqual(result.reason, "DENY: incomplete/skeleton code detected")
+
+
+class RealityCheckGuardTests(unittest.TestCase):
+    def test_verify_file_state_detects_undeleted_file(self):
+        with temp_project({"still-here.txt": "x"}) as root:
+            result = RealityCheckGuard(root).verify_file_state("still-here.txt", "deleted")
+            self.assertFalse(result.verified)
+
+    def test_verify_file_state_confirms_deletion(self):
+        with temp_project() as root:
+            result = RealityCheckGuard(root).verify_file_state("gone.txt", "deleted")
+            self.assertTrue(result.verified)
+
+    def test_verify_file_state_rejects_unsupported_state(self):
+        with temp_project() as root:
+            result = RealityCheckGuard(root).verify_file_state("x.txt", "renamed")
+            self.assertFalse(result.verified)
+            self.assertEqual(result.reason, "unsupported expected file state")
+
+    def test_verify_command_result_requires_exit_code(self):
+        result = RealityCheckGuard().verify_command_result({})
+        self.assertFalse(result.verified)
+
+    def test_verify_command_result_denies_nonzero_exit(self):
+        result = RealityCheckGuard().verify_command_result({"exit_code": 1, "stderr": "boom"})
+        self.assertFalse(result.verified)
+
+    def test_verify_command_result_allows_zero_exit(self):
+        result = RealityCheckGuard().verify_command_result({"returncode": 0})
+        self.assertTrue(result.verified)
+
+    def test_verify_api_response_denies_explicit_failure(self):
+        result = RealityCheckGuard().verify_api_response({"ok": False})
+        self.assertFalse(result.verified)
+
+    def test_verify_api_response_denies_error_status(self):
+        result = RealityCheckGuard().verify_api_response({"status": "denied"})
+        self.assertFalse(result.verified)
+
+    def test_verify_api_response_allows_success_status(self):
+        result = RealityCheckGuard().verify_api_response({"status": "ALLOW"})
+        self.assertTrue(result.verified)
+
+    def test_verify_api_response_flags_ambiguous_status(self):
+        result = RealityCheckGuard().verify_api_response({"status": "pending"})
+        self.assertFalse(result.verified)
+        self.assertEqual(result.reason, "tool/API response status is ambiguous")
+
+    def test_verify_changed_files_reports_missing(self):
+        with temp_project({"a.py": "x"}) as root:
+            result = RealityCheckGuard(root).verify_changed_files(["a.py", "missing.py"])
+            self.assertFalse(result.verified)
+            self.assertIn("missing.py", result.details)
+
+    def test_safe_path_rejects_escape_outside_root(self):
+        with temp_project() as root:
+            guard = RealityCheckGuard(root)
+            with self.assertRaises(ValueError):
+                guard.verify_file_state("../../etc/passwd", "exists")
 
 
 if __name__ == "__main__":

@@ -17,55 +17,26 @@ from pathlib import Path
 import unittest
 
 from engine.protocol_engine import JudgeEngine
-
-VALID = {
-    "@context": "https://awesome-agent-sdlc.org/schemas/v1/context.jsonld",
-    "@type": "AgentTaskHandover",
-    "task_id": "task_1",
-    "previous_agent": {
-        "agent_id": "ARC-Agent-04",
-        "agent_type": "ARCHITECT",
-        "signature": "dummy",
-    },
-    "target_agent": {
-        "agent_id": "DEV-Agent-12",
-        "agent_type": "DEVELOPER",
-    },
-    "state": {"from": "DESIGNED", "to": "EXECUTED"},
-    "payload": {
-        "artifact_refs": ["architecture/adr-001.md"],
-        "summary": "Ready.",
-    },
-    "governance": {
-        "risk_level": "medium",
-        "token_budget_allocated": 50000,
-        "token_budget_used": 1000,
-        "max_retry_limit": 3,
-        "retry_count": 0,
-        "human_intervention_required": False,
-    },
-    "evidence": {"tests_run": [], "changed_files": [], "known_issues": []},
-    "timestamp": "2026-06-14T14:50:00Z",
-}
+from tests.fixtures import VALID_HANDOVER, make_handover
 
 
 class JudgeEngineTests(unittest.TestCase):
     def test_allows_valid_transition(self):
-        decision = JudgeEngine().decide(VALID)
+        decision = JudgeEngine().decide(make_handover())
         self.assertEqual(decision.decision, "ALLOW")
         self.assertIsNotNone(decision.verification_hash)
 
     def test_denies_invalid_transition(self):
-        bad = dict(VALID)
-        bad["target_agent"] = {"agent_id": "OPS-Agent-01", "agent_type": "OPS"}
-        bad["state"] = {"from": "DESIGNED", "to": "DEPLOYED"}
+        bad = make_handover(
+            target_agent={"agent_id": "OPS-Agent-01", "agent_type": "OPS"},
+            state={"from": "DESIGNED", "to": "DEPLOYED"},
+        )
         decision = JudgeEngine().decide(bad)
         self.assertEqual(decision.decision, "DENY")
 
     def test_denies_budget_exceeded(self):
-        bad = dict(VALID)
-        bad["governance"] = dict(VALID["governance"])
-        bad["governance"]["token_budget_used"] = 999999
+        governance = dict(VALID_HANDOVER["governance"], token_budget_used=999999)
+        bad = make_handover(governance=governance)
         decision = JudgeEngine().decide(bad)
         self.assertEqual(decision.decision, "DENY")
 
