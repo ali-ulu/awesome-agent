@@ -1,0 +1,18 @@
+[run]
+# scripts/ is intentionally excluded: its CLI entry points are exercised via
+# subprocess in tests/test_scripts_integration.py (exit codes + stdout),
+# which coverage.py cannot attribute to this run without extra subprocess
+# instrumentation. engine/ is the unit-tested core and is what this
+# configuration measures for the 80%+ coverage target.
+source = engine
+omit =
+    */tests/*
+    */__pycache__/*
+
+[report]
+exclude_lines =
+    pragma: no cover
+    if __name__ == .__main__.:
+    raise NotImplementedError
+precision = 2
+show_missing = True

@@ -1,8 +1,47 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "awesome-agent-sdlc-protocol-engine"
 version = "1.1.0-draft"
-description = "Reference JUDGE protocol validator for Awesome Agent SDLC"
+description = "Reference JUDGE protocol validator and truth/completion guards for the Awesome Agent SDLC standard"
+readme = "README.md"
+license = { text = "AGPL-3.0-or-later" }
+authors = [
+    { name = "Awesome Agent SDLC contributors" },
+]
 requires-python = ">=3.9"
+keywords = ["ai-agents", "sdlc", "governance", "handoff-protocol", "validation"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: GNU Affero General Public License v3 or later (AGPLv3+)",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# Zero runtime dependencies: engine/ and scripts/ use only the Python
+# standard library (json, pathlib, ast, hmac, hashlib, dataclasses, re, argparse).
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "coverage>=7",
+]
+
+[project.urls]
+Homepage = "https://github.com/ali-ulu/awesome-agent"
+Repository = "https://github.com/ali-ulu/awesome-agent"
+Changelog = "https://github.com/ali-ulu/awesome-agent/blob/main/CHANGELOG.md"
 
 [project.scripts]
 agent-sdlc-judge = "engine.protocol_engine:main"
+agent-sdlc-validate-completion = "scripts.validate_completion:main"
+
+[tool.setuptools.packages.find]
+include = ["engine*", "scripts*"]

@@ -1,0 +1,6 @@
+-r requirements.txt
+
+pytest>=7
+coverage>=7
+build>=1.0
+flake8>=7

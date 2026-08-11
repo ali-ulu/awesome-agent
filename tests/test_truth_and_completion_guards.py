@@ -69,5 +69,67 @@ class TruthAndCompletionGuardTests(unittest.TestCase):
             self.assertTrue(result.allow, result.to_dict())
 
 
+class CodeQualityGuardTests(unittest.TestCase):
+    def test_validate_python_flags_forbidden_marker(self):
+        code = "def f():\n    return 1  # TODO: handle edge case\n"
+        result = CodeQualityGuard().validate_python(code)
+        self.assertFalse(result.valid)
+        self.assertTrue(any("forbidden marker found: TODO" in d for d in result.details))
+
+    def test_validate_python_flags_placeholder_text(self):
+        code = 'def f():\n    return "coming soon"\n'
+        result = CodeQualityGuard().validate_python(code)
+        self.assertFalse(result.valid)
+        self.assertTrue(any("placeholder text found" in d for d in result.details))
+
+    def test_validate_python_rejects_syntax_error(self):
+        code = "def f(:\n    return 1\n"
+        result = CodeQualityGuard().validate_python(code, path="broken.py")
+        self.assertFalse(result.valid)
+        self.assertEqual(result.reason, "python syntax validation failed")
+        self.assertTrue(any("broken.py:" in d for d in result.details))
+
+    def test_validate_python_flags_ellipsis_placeholder(self):
+        code = "def f():\n    ...\n"
+        result = CodeQualityGuard().validate_python(code)
+        self.assertFalse(result.valid)
+        self.assertIn("AST contains ellipsis placeholder", result.details)
+
+    def test_validate_python_flags_not_implemented_call(self):
+        code = "def f():\n    raise NotImplementedError('later')\n"
+        result = CodeQualityGuard().validate_python(code)
+        self.assertFalse(result.valid)
+        self.assertIn("AST raises NotImplementedError", result.details)
+
+    def test_validate_python_flags_bare_not_implemented(self):
+        code = "def f():\n    raise NotImplementedError\n"
+        result = CodeQualityGuard().validate_python(code)
+        self.assertFalse(result.valid)
+        self.assertIn("AST raises NotImplementedError", result.details)
+
+    def test_validate_python_accepts_clean_code(self):
+        code = "def add(a, b):\n    return a + b\n"
+        result = CodeQualityGuard().validate_python(code)
+        self.assertTrue(result.valid, result.details)
+        self.assertEqual(result.details, [])
+
+    def test_validate_text_files_flags_forbidden_marker(self):
+        files = {"notes.md": "This is a FIXME that needs attention"}
+        result = CodeQualityGuard().validate_text_files(files)
+        self.assertFalse(result.valid)
+        self.assertTrue(any("notes.md" in d for d in result.details))
+
+    def test_validate_text_files_respects_ignore_paths(self):
+        files = {"vendor/lib.md": "contains XXX marker"}
+        result = CodeQualityGuard().validate_text_files(files, ignore_paths=["vendor/"])
+        self.assertTrue(result.valid, result.details)
+
+    def test_validate_text_files_accepts_clean_content(self):
+        files = {"README.md": "Everything here is finished and documented."}
+        result = CodeQualityGuard().validate_text_files(files)
+        self.assertTrue(result.valid)
+        self.assertEqual(result.details, [])
+
+
 if __name__ == "__main__":
     unittest.main()
