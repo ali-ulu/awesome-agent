@@ -6,7 +6,7 @@
 
 <img src="social-card.png" alt="Awesome Agent SDLC — AI Agent Software Development Lifecycle Standard" width="100%" />
 
-[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
 [![Version](https://img.shields.io/badge/version-1.2-blue)](https://github.com/ali-ulu/awesome-agent)
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 [![Last Commit](https://img.shields.io/github/last-commit/ali-ulu/awesome-agent/main)](https://github.com/ali-ulu/awesome-agent/commits/main)
@@ -144,7 +144,7 @@ Contributions are welcome. Please review `CONTRIBUTING.md`. Use the issue templa
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the **GNU Affero General Public License v3.0** (AGPL-3.0). See [LICENSE](LICENSE) for the full text.
 
 ## Links
 
