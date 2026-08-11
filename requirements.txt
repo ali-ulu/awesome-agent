@@ -1,0 +1,4 @@
+# No runtime dependencies. engine/ and scripts/ use only the Python
+# standard library (json, pathlib, ast, hmac, hashlib, dataclasses, re, argparse).
+# This file exists for tooling that expects one; see pyproject.toml for
+# the canonical dependency declaration (dependencies = []).

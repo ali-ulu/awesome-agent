@@ -1,0 +1,14 @@
+include README.md LICENSE NOTICE CHANGELOG.md
+include AGENTS.md STANDARD.md AGENT_WORKFORCE_STANDARD.md
+include A2A_HANDOFF_PROTOCOL.md JUDGE_PROTOCOL.md MATURITY_MODEL.md CONFORMANCE.md
+
+recursive-include schemas *.json
+recursive-include examples *.json *.yaml
+recursive-include templates *.md *.json *.mdc
+recursive-include checklists *.md
+recursive-include patterns *.md
+recursive-include anti-patterns *.md
+recursive-include docs *.md
+
+prune tests
+prune .github

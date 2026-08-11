@@ -7,6 +7,7 @@
 <img src="social-card.png" alt="Awesome Agent SDLC — AI Agent Software Development Lifecycle Standard" width="100%" />
 
 [![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](https://www.gnu.org/licenses/agpl-3.0)
+[![Validate](https://github.com/ali-ulu/awesome-agent/actions/workflows/validate.yml/badge.svg)](https://github.com/ali-ulu/awesome-agent/actions/workflows/validate.yml)
 [![Version](https://img.shields.io/badge/version-1.2-blue)](https://github.com/ali-ulu/awesome-agent)
 [![Awesome](https://cdn.rawgit.com/sindresorhus/awesome/d7305f38d29fed78fa85652e3a63e154dd8e8829/media/badge.svg)](https://github.com/sindresorhus/awesome)
 [![Last Commit](https://img.shields.io/github/last-commit/ali-ulu/awesome-agent/main)](https://github.com/ali-ulu/awesome-agent/commits/main)
