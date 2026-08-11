@@ -1,19 +1,19 @@
-# Anti-Patterns — Bilinen Kaçınılması Gereken Örüntüler
+# Anti-Patterns — Known Patterns to Avoid
 
-Bu klasör, agent destekli geliştirmede sık karşılaşılan anti-örüntüleri, neden zararlı olduklarını ve kaçınma yollarını açıklar.
+This folder documents anti-patterns commonly seen in agent-assisted development, why they are harmful, and how to avoid them.
 
-## Anti-Pattern Listesi
+## Anti-Pattern List
 
-| Dosya | Anti-Pattern |
+| File | Anti-Pattern |
 | --- | --- |
-| `one-super-agent.md` | Tek süper-agent: tüm yetkileri tek role yükleme |
-| `agent-false-completion.md` | Yanlış tamamlama iddiası |
-| `auto-merge-agent.md` | Onaysız otomatik birleştirme |
-| `dirty-root-development.md` | Kök dizinde dağınık ve belgesiz geliştirme |
-| `duplicated-agent-instructions.md` | Çakışan/tekrar eden agent talimatları |
-| `prompt-only-security.md` | Güvenliği yalnızca prompt'a dayandırma |
-| `raw-chain-of-thought-logging.md` | Ham düşünce zinciri günlüğü |
-| `silent-memory-write.md` | Onaysız sessiz bellek yazımı |
-| `skeleton-code-delivery.md` | İskelet kod teslimi (tamamlanmamış kod) |
-| `test-count-theater.md` | Test sayısının gösteriş için şişirilmesi |
-| `unbounded-tool-access.md` | Sınırsız araç erişimi |
+| `one-super-agent.md` | Single super-agent: loading all authority onto one role |
+| `agent-false-completion.md` | False completion claims |
+| `auto-merge-agent.md` | Unapproved automatic merging |
+| `dirty-root-development.md` | Messy, undocumented development in the repo root |
+| `duplicated-agent-instructions.md` | Conflicting/duplicated agent instructions |
+| `prompt-only-security.md` | Relying on prompts alone for security |
+| `raw-chain-of-thought-logging.md` | Logging raw chain-of-thought |
+| `silent-memory-write.md` | Unapproved silent memory writes |
+| `skeleton-code-delivery.md` | Skeleton code delivery (incomplete implementations) |
+| `test-count-theater.md` | Inflating test counts for show |
+| `unbounded-tool-access.md` | Unbounded tool access |

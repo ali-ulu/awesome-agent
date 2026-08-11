@@ -1,19 +1,19 @@
-# Docs — Derinlemesine Teknik Dokümanlar
+# Docs — In-Depth Technical Documentation
 
-Bu klasör, Awesome Agent SDLC standardının teknik detaylarını, rehberlerini ve şablonlarını içerir.
+This folder contains the technical details, guides, and templates that go deeper into the Awesome Agent SDLC standard.
 
-## Doküman Listesi
+## Document List
 
-| Dosya | Açıklama |
+| File | Description |
 | --- | --- |
-| `AALTP_SPECIFICATION.md` | A2A Handoff Protocol'ün teknik profili: durum makinesi ve JUDGE onaylı eldeviriş handshake'i |
-| `TRUTH_AND_COMPLETION_GUARD.md` | Yanlış tamamlama ve hallucinated kanıt iddialarını önleyen doğrulama katmanı |
-| `IMPLEMENTATION_GUIDE.md` | Standart dosyaları projenize entegre etme adım adım rehberi |
-| `EVALUATION_GUIDE.md` | Deterministik kontroller ve ölçümsel değerlendirmeler |
-| `ISO_AND_FRAMEWORK_MAPPING.md` | Repo kontrollerinin ISO/IEC 12207, 42001, 38507 ile eşleştirmesi |
-| `RISK_REGISTER.md` | Agent risk kaydı: prompt injection, veri sızıntısı, aşırı otonomi, hallucination |
-| `AGENTOPS_MASTER_PLAN.md` | AI agent'ların tasarımı, dağıtımı, izlenmesi ve iyileştirilmesi operasyonel modeli |
-| `AGENT_CONFIG_ADAPTERS.md` | Çoklu AI aracı (Cursor/Gemini/Claude/Copilot) uyarlama katmanı |
-| `PROJECT_MANAGEMENT_TEMPLATE.md` | Agent destekli proje yönetim şablonu |
-| `GLOSSARY.md` | Temel terimler sözlüğü |
-| `product-positioning.md` | Ürün konumlandırma dokümanı |
+| `AALTP_SPECIFICATION.md` | Technical profile of the A2A Handoff Protocol: state machine and JUDGE-approved handoff handshake |
+| `TRUTH_AND_COMPLETION_GUARD.md` | Verification layer that prevents false completion claims and hallucinated evidence |
+| `IMPLEMENTATION_GUIDE.md` | Step-by-step guide to integrating the standard files into your project |
+| `EVALUATION_GUIDE.md` | Deterministic checks and quantitative evaluations |
+| `ISO_AND_FRAMEWORK_MAPPING.md` | Mapping of repo controls to ISO/IEC 12207, 42001, and 38507 |
+| `RISK_REGISTER.md` | Agent risk register: prompt injection, data leakage, excessive autonomy, hallucination |
+| `AGENTOPS_MASTER_PLAN.md` | Operational model for designing, deploying, monitoring, and improving AI agents |
+| `AGENT_CONFIG_ADAPTERS.md` | Multi-AI-tool (Cursor/Gemini/Claude/Copilot) adaptation layer |
+| `PROJECT_MANAGEMENT_TEMPLATE.md` | Project management template for agent-assisted work |
+| `GLOSSARY.md` | Glossary of core terms |
+| `product-positioning.md` | Product positioning document |

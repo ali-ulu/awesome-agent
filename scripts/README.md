@@ -1,20 +1,20 @@
-# Scripts — Doğrulama Scriptleri
+# Scripts — Validation Scripts
 
-Bu klasör, depo ve protokol uyumluluğunu kontrol eden CLI scriptlerini içerir.
+This folder contains the CLI scripts that check repository and protocol conformance.
 
-## Scriptler
+## Scripts
 
-| Script | Görev |
+| Script | Purpose |
 | --- | --- |
-| `validate_repo.py` | Gerekli standart dosyaların depoda varlığını kontrol eder |
-| `validate_handoff.py` | A2A handoff JSON dosyasının durum geçişlerini ve HMAC imzasını doğrular |
-| `validate_completion.py` | Tamamlama raporunun kanıt zincirini ve hakikat kontrolünü doğrular |
+| `validate_repo.py` | Checks that the required standard files exist in the repository |
+| `validate_handoff.py` | Validates an A2A handoff JSON file's state transitions and HMAC signature |
+| `validate_completion.py` | Validates a completion report's evidence chain and truth check |
 
-## Kullanım
+## Usage
 
 ```bash
-make validate                              # Tüm doğrulamaları çalıştır
-python3 validate_repo.py                   # Repo uyumluluğu
+make validate                              # Run all validations
+python3 validate_repo.py                   # Repository conformance
 python3 validate_handoff.py ../examples/a2a-handoff-example.json
 python3 validate_completion.py ../examples/completion-report-example.json
 ```

@@ -1,17 +1,17 @@
-# Tests — Birim Testleri
+# Tests — Unit Tests
 
-Bu klasör, protokol motorunun birim testlerini içerir.
+This folder contains the unit tests for the protocol engine.
 
-## Testler
+## Tests
 
-| Dosya | Kapsam |
+| File | Coverage |
 | --- | --- |
-| `test_protocol_engine.py` | AALTP durum makinesi, eldeviriş zarfı, HMAC imza ve JUDGE geçiş doğrulaması |
-| `test_truth_and_completion_guards.py` | Truth & Completion Guard katmanları (gerçeklik kontrolü, kanıt zorunluluğu) |
+| `test_protocol_engine.py` | AALTP state machine, handoff envelope, HMAC signature, and JUDGE transition validation |
+| `test_truth_and_completion_guards.py` | Truth & Completion Guard layers (reality check, evidence enforcement) |
 
-## Çalıştırma
+## Running
 
 ```bash
-make test                    # Tüm testler
-python3 -m unittest discover -s tests   # Alternatif
+make test                    # All tests
+python3 -m unittest discover -s tests   # Alternative
 ```
