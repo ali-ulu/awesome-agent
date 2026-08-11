@@ -1,23 +1,23 @@
-# Examples — Örnek Dosyalar
+# Examples — Sample Files
 
-Bu klasör, protokollerin ve doğrulama scriptlerinin gerçek kullanım örneklerini içerir.
+This folder contains real-world usage examples for the protocols and validation scripts.
 
-## Örnekler
+## Examples
 
-| Dosya | Açıklama |
+| File | Description |
 | --- | --- |
-| `a2a-handoff-example.json` | A2A Handoff Protocol'e uygun geçerli bir görev eldevirişi |
-| `invalid-transition-example.json` | Geçersiz durum geçişi örneği (doğrulama scripti hata döndürür) |
-| `completion-report-example.json` | Doğru tamamlama raporu (Truth & Completion Guard'a uygun) |
-| `bad-completion-report-example.json` | Hatalı tamamlama raporu örneği |
-| `judge-decision-example.json` | JUDGE onay karar örneği |
-| `small-project-crew.yaml` | Küçük proje için örnek agent ekibi |
-| `enterprise-agent-team.yaml` | Kurumsal ölçekli örnek agent ekibi |
+| `a2a-handoff-example.json` | A valid task handoff conforming to the A2A Handoff Protocol |
+| `invalid-transition-example.json` | Example of an invalid state transition (the validation script returns an error) |
+| `completion-report-example.json` | A correct completion report (conforms to the Truth & Completion Guard) |
+| `bad-completion-report-example.json` | Example of a flawed completion report |
+| `judge-decision-example.json` | Example JUDGE approval decision |
+| `small-project-crew.yaml` | Example agent crew for a small project |
+| `enterprise-agent-team.yaml` | Example agent crew at enterprise scale |
 
-## Deneme
+## Try It
 
 ```bash
-python3 ../scripts/validate_handoff.py a2a-handoff-example.json           # geçerli → OK
-python3 ../scripts/validate_handoff.py invalid-transition-example.json    # geçersiz → HATA
-python3 ../scripts/validate_completion.py completion-report-example.json  # geçerli → OK
+python3 ../scripts/validate_handoff.py a2a-handoff-example.json           # valid → OK
+python3 ../scripts/validate_handoff.py invalid-transition-example.json    # invalid → ERROR
+python3 ../scripts/validate_completion.py completion-report-example.json  # valid → OK
 ```

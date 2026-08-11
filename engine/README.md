@@ -1,21 +1,21 @@
-# Engine — Protokol Doğrulama Motoru
+# Engine — Protocol Validation Engine
 
-Bu klasör, AALTP durum makinesi ve doğrulama katmanlarını uygulayan Python motorunu içerir.
+This folder contains the Python engine that implements the AALTP state machine and validation layers.
 
-## Yapı
+## Structure
 
-| Dosya | Açıklama |
+| File | Description |
 | --- | --- |
-| `protocol_engine.py` | AALTP görev durum makinesi, HMAC imzalı eldeviriş zarfı ve geçiş doğrulama motoru |
-| `guards/` | Doğrulama katmanı modülleri |
-| `guards/completion_gate.py` | Tamamlama kapısı (yanlış tamamlama önleme) |
-| `guards/input_sanitizer.py` | Girdi temizleme ve enjeksiyon koruması |
-| `guards/code_quality_guard.py` | Kod kalitesi doğrulama kapısı |
-| `guards/evidence_guard.py` | Kanıt tabanlı inceleme zorunluluğu |
-| `guards/reality_check_guard.py` | Gerçeklik kontrolü (değişiklik iddiaları dosya sistemiyle karşılaştırılır) |
+| `protocol_engine.py` | AALTP task state machine, HMAC-signed handoff envelope, and transition validation engine |
+| `guards/` | Validation layer modules |
+| `guards/completion_gate.py` | Completion gate (prevents false completion) |
+| `guards/input_sanitizer.py` | Input sanitization and injection protection |
+| `guards/code_quality_guard.py` | Code quality validation gate |
+| `guards/evidence_guard.py` | Evidence-backed review enforcement |
+| `guards/reality_check_guard.py` | Reality check (change claims are compared against the actual filesystem) |
 
-## Test
+## Testing
 
 ```bash
-make test   # tests/ altında birim testlerini çalıştırır
+make test   # runs the unit tests under tests/
 ```

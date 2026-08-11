@@ -1,18 +1,18 @@
-# Schemas — JSON Şemaları
+# Schemas — JSON Schemas
 
-Bu klasör, Awesome Agent SDLC protokollerinin JSON Schema tanımlarını içerir. Şemalar, eldeviriş zarflarının ve karar nesnelerinin yapısal doğrulanmasını sağlar.
+This folder contains the JSON Schema definitions for the Awesome Agent SDLC protocols. The schemas provide structural validation for handoff envelopes and decision objects.
 
-## Şema Listesi
+## Schema List
 
-| Dosya | Görev |
+| File | Purpose |
 | --- | --- |
-| `handoff.schema.json` | A2A eldeviriş zarfı (AgentTaskHandover) |
-| `judge-decision.schema.json` | JUDGE onay karar nesnesi |
-| `completion-report.schema.json` | Tamamlama raporu (Truth & Completion Guard) |
-| `agent-task.schema.json` | AALTP görev nesnesi |
-| `state-machine.schema.json` | Görev durum makinesi tanımı |
-| `receipt.schema.json` | Eldeviriş teslimat makbuzu |
-| `guard-result.schema.json` | Guard doğrulama sonucu |
-| `agent-manifest.schema.json` | Agent manifestosu |
-| `agent-registry.schema.json` | Agent kayıt defteri |
-| `prompt-template.schema.json` | Prompt şablonu doğrulama şeması |
+| `handoff.schema.json` | A2A handoff envelope (AgentTaskHandover) |
+| `judge-decision.schema.json` | JUDGE approval decision object |
+| `completion-report.schema.json` | Completion report (Truth & Completion Guard) |
+| `agent-task.schema.json` | AALTP task object |
+| `state-machine.schema.json` | Task state machine definition |
+| `receipt.schema.json` | Handoff delivery receipt |
+| `guard-result.schema.json` | Guard validation result |
+| `agent-manifest.schema.json` | Agent manifest |
+| `agent-registry.schema.json` | Agent registry |
+| `prompt-template.schema.json` | Prompt template validation schema |
