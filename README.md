@@ -92,8 +92,6 @@ Kullandığınız AI aracı için ilgili yapılandırma dosyalarını aktifleşt
 | Claude | `CLAUDE.md` |
 | GitHub Copilot | `.github/copilot-instructions.md` |
 
-## Kullanım
-
 Doğrulama işlemlerini çalıştırmak için:
 
 ```bash
