@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sdlc"
+version = {attr = "VERSION"}
+description = "Awesome Agent SDLC - Endustriyel Uygulama Sistemi"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Hercules", email = "hercules@example.com"}
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = []
+
+[project.optional-dependencies]
+test = [
+    "jsonschema>=4.19",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.dynamic]
+version = {attr = "VERSION"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["agent_sdlc*"]
+
+[tool.unittest]
+test-directory = "tests"
+verbose = true
