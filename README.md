@@ -150,5 +150,6 @@ This project is licensed under the **GNU Affero General Public License v3.0** (A
 ## Links
 
 - **Repository:** [github.com/ali-ulu/awesome-agent](https://github.com/ali-ulu/awesome-agent)
+- **Author:** [Ali Ulu](https://ai-ulu.com)
 - **CHANGELOG:** [Version history](CHANGELOG.md)
 - **Governance:** [GOVERNANCE.md](GOVERNANCE.md) · [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
